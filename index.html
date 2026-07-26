@@ -46,16 +46,14 @@ table.grid tr:hover td{background:#fafbfd}
 .c-dept{white-space:nowrap}
 .grid select{padding:5px 8px;font-size:13px;border-radius:7px;border:1px solid var(--line)}
 .grid td.c-dept select{font-size:13px;color:#1c2536}
-.grid select.tagsel{font-weight:700;border:none}
+.grid select.tagsel{font-weight:700;border:none;min-width:120px}
 td.ed{cursor:text}
 td.ed:focus{outline:2px solid var(--blue);outline-offset:-2px;background:#fff;border-radius:2px}
 td.ed:empty:before{content:'—';color:#c2c8d2}
 .c-dept{min-width:160px}
 .c-dept select{width:100%;min-width:150px;max-width:none}
-.grid select.tagsel{min-width:120px}
 .c-term{white-space:nowrap}
 .c-term input[type=date]{width:130px;font-size:11px;padding:3px 4px;border:1px solid var(--line);border-radius:6px;display:block;margin:1px 0}
-.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:12px}
 .act button{background:none;border:none;color:var(--mut);cursor:pointer;font-size:15px;padding:0 3px}
 .act button:hover{color:var(--hi)}
 .grp td{background:#eef2f8;font-weight:700;color:var(--navy);border:1px solid var(--line)}
@@ -67,33 +65,46 @@ td.ed:empty:before{content:'—';color:#c2c8d2}
 .mglist{margin-top:6px;max-height:170px;overflow:auto}
 .mi{display:flex;justify-content:space-between;align-items:center;padding:5px 8px;border:1px solid var(--line);border-radius:7px;margin-top:5px;font-size:13px}
 .mi .x{background:none;border:none;color:var(--mut);cursor:pointer;font-size:14px}.mi .x:hover{color:var(--hi)}
-.openbtn{background:none;border:none;color:var(--blue);cursor:pointer;font-size:15px;padding:0 3px}
 .c-check{white-space:nowrap}
 .chkbtn{display:flex;align-items:center;gap:6px;background:#f4f6fa;border:1px solid var(--line);border-radius:8px;padding:4px 8px;cursor:pointer;font-size:12px;font-weight:700;color:var(--navy);width:100%}
 .chkbtn:hover{background:#e8edf5}.chkbtn.empty{color:var(--mut);font-weight:400;justify-content:center}
 .chknum{flex-shrink:0}
 .chkbar{flex:1;height:6px;background:#dfe4ec;border-radius:4px;overflow:hidden;min-width:40px}
 .chkbar span{display:block;height:100%;border-radius:4px}
+/* mobile cards */
+.cards{display:none}
+.mcard{background:#fff;border:1px solid var(--line);border-left:5px solid var(--md);border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.mcard .mc-title{font-size:16px;font-weight:700;margin-bottom:9px;color:var(--ink);line-height:1.3}
+.mc-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.mc-pills .pill{font-size:12px;font-weight:700;padding:3px 11px;border-radius:20px}
+.mc-row{font-size:13.5px;color:var(--mut);margin:4px 0;display:flex;gap:7px;align-items:flex-start;line-height:1.4}
+.mc-row b{color:var(--ink);font-weight:600}
+.mc-chk{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--navy)}
+.mc-chk .bar{flex:1;height:7px;background:#dfe4ec;border-radius:4px;overflow:hidden}
+.mc-chk .bar span{display:block;height:100%}
+.mc-cardgrp{font-size:14px;font-weight:800;color:var(--navy);margin:16px 0 8px;padding-bottom:5px;border-bottom:2px solid var(--line)}
+.mc-open{font-size:12px;color:var(--blue);margin-top:9px;font-weight:600;text-align:right}
+/* modal */
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(20,30,50,.5);z-index:50;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto}
 .modal-bg.on{display:flex}
 .modal{background:#fff;border-radius:14px;width:100%;max-width:640px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-.modal-head{background:var(--navy);color:#fff;padding:16px 20px;border-radius:14px 14px 0 0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.modal-head{background:var(--navy);color:#fff;padding:16px 20px;border-radius:14px 14px 0 0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:sticky;top:0;z-index:2}
 .m-title{font-size:17px;font-weight:700}.m-meta{font-size:12px;opacity:.85;margin-top:4px}
-.m-close{background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:15px;flex-shrink:0}
-.modal-body{padding:18px 20px}.m-sec{margin-bottom:20px}
+.m-close{background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px;flex-shrink:0}
+.modal-body{padding:18px 20px}.m-sec{margin-bottom:22px}
 .m-sec-h{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:10px}
 .m-prog{font-weight:600;color:var(--mut);font-size:12px}
-.ci{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid var(--line)}
-.ci input[type=checkbox]{width:17px;height:17px;flex-shrink:0;cursor:pointer}
-.ci .ctext{flex:1;font-size:14px;border:none;padding:3px;border-radius:5px}
+.ci{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ci input[type=checkbox]{width:19px;height:19px;flex-shrink:0;cursor:pointer;margin-top:2px}
+.ci .ctext{flex:1;font-size:14px;padding:4px 6px;border-radius:5px;line-height:1.45;word-break:break-word;white-space:pre-wrap;min-height:24px}
 .ci .ctext:focus{outline:1px solid var(--line);background:#fafbfd}
 .ci.done .ctext{text-decoration:line-through;color:var(--mut)}
-.ci .del{background:none;border:none;color:var(--mut);cursor:pointer;font-size:14px}.ci .del:hover{color:var(--hi)}
+.ci .del{background:none;border:none;color:var(--mut);cursor:pointer;font-size:15px;flex-shrink:0;margin-top:2px}.ci .del:hover{color:var(--hi)}
 .photos{display:flex;flex-wrap:wrap;gap:8px}
 .ph{position:relative;width:90px;height:90px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;cursor:pointer;display:block}
-.ph .pdel{position:absolute;top:2px;right:2px;background:rgba(214,69,69,.9);color:#fff;border:none;border-radius:50%;width:20px;height:20px;cursor:pointer;font-size:12px;line-height:1}
-.photobtn{display:block;text-align:center;background:#eef1f6;border:1px dashed var(--blue);color:var(--blue);border-radius:8px;padding:10px;cursor:pointer;font-size:13px;font-weight:600;margin-top:10px}
+.ph .pdel{position:absolute;top:2px;right:2px;background:rgba(214,69,69,.9);color:#fff;border:none;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:12px;line-height:1}
+.photobtn{display:block;text-align:center;background:#eef1f6;border:1px dashed var(--blue);color:var(--blue);border-radius:8px;padding:12px;cursor:pointer;font-size:13px;font-weight:600;margin-top:10px}
 .photobtn:hover{background:#e3ecfa}
 /* overlays */
 .gate{position:fixed;inset:0;background:var(--grey);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -101,56 +112,42 @@ td.ed:empty:before{content:'—';color:#c2c8d2}
 .gate h2{color:var(--navy);font-size:20px;margin-bottom:8px}
 .gate p{font-size:13px;color:var(--mut);margin-bottom:16px;line-height:1.6}
 .gate code{background:#eef1f6;padding:1px 5px;border-radius:4px;font-size:12px}
-.gate ol{font-size:13px;color:var(--ink);margin:10px 0 10px 18px;line-height:1.8}
 .hide{display:none!important}
-.prio-red{color:#b52d2d;background:#fdeaea}
-/* mobile */
 @media(max-width:900px){.layout{grid-template-columns:1fr}}
 @media(max-width:720px){
-  body{font-size:15px}.top{padding:12px 14px}.top h1{font-size:17px}
-  .top .actions{display:flex;flex-wrap:wrap;gap:6px;width:100%}.top .actions button{margin:0;flex:1;min-width:90px}
-  .layout{padding:12px 12px;gap:12px}.view-toggle{flex-wrap:wrap}.view-toggle button{flex:1 1 45%;font-size:14px;padding:10px}
-  .stat{min-width:calc(50% - 8px)}.tablewrap{overflow:visible}
-  table.grid{min-width:0;display:block}table.grid thead{display:none}table.grid tbody{display:block}
-  table.grid tr{display:block;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:6px 4px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.05)}
-  table.grid tr.grp{background:#eef2f8;padding:10px;font-weight:700;color:var(--navy)}
-  table.grid td{display:flex;justify-content:space-between;align-items:center;gap:10px;border:none;border-bottom:1px solid #eef1f6;padding:8px 10px}
-  table.grid td:last-child{border-bottom:none}
-  table.grid td:before{content:attr(data-label);font-size:12px;font-weight:700;color:var(--mut);flex-shrink:0;min-width:96px}
-  table.grid td.c-task{background:var(--task);border-radius:8px;font-size:16px}table.grid td.c-task:before{color:#8a6a00}
-  table.grid td.c-rank{color:var(--navy);font-weight:800}
-  .grid td.c-dept select,.grid select.tagsel{width:100%;max-width:none}
-  .c-desc,.ed{text-align:right}.c-term{flex-direction:column;align-items:flex-end}.c-term input[type=date]{width:160px}
-  .chkbtn{max-width:200px}.act button{background:#fdeaea;color:#b52d2d;border-radius:8px;padding:8px 14px;font-size:14px}
-  .modal-bg{padding:12px}.modal{max-width:100%}.modal-body{padding:14px}
+  body{font-size:15px}
+  .top{padding:12px 14px}.top h1{font-size:16px}
+  .top .actions{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+  .top .actions button{margin:0;flex:1;min-width:80px}
+  .layout{padding:10px;gap:12px}
+  .view-toggle button{font-size:14px;padding:11px}
+  .stat{min-width:calc(50% - 8px)}
+  .tablewrap{display:none}
+  .cards{display:block}
+  .modal-bg{padding:0}
+  .modal{max-width:100%;border-radius:0;min-height:100vh}
+  .modal-head{border-radius:0}
 }
 </style>
 </head>
 <body>
 
-<!-- ЭКРАН НАСТРОЙКИ (если Firebase не подключён) -->
 <div id="setup" class="gate hide">
-  <div class="box">
-    <h2>Нужно подключить Firebase</h2>
-    <p>Чтобы данные были общими и синхронизировались у всех, впишите ключи вашего проекта Firebase в этот HTML-файл (блок <code>firebaseConfig</code> вверху скрипта) и задайте общий пароль в <code>APP_PASSWORD</code>. Пошаговая инструкция — в сообщении от Claude.</p>
-  </div>
+  <div class="box"><h2>Нужно подключить Firebase</h2>
+    <p>Впишите ключи Firebase (<code>firebaseConfig</code>) и общий пароль (<code>APP_PASSWORD</code>) вверху скрипта.</p></div>
 </div>
 
-<!-- ЭКРАН ВХОДА -->
 <div id="login" class="gate hide">
-  <div class="box">
-    <h2>Вход</h2>
+  <div class="box"><h2>Вход</h2>
     <p>Введите общий пароль для доступа к плану автоматизации.</p>
     <input type="password" id="pw" placeholder="Пароль" onkeydown="if(event.key==='Enter')tryLogin()">
     <div id="pwErr" style="color:var(--hi);font-size:12px;margin-top:6px"></div>
-    <button class="btn" onclick="tryLogin()">Войти</button>
-  </div>
+    <button class="btn" onclick="tryLogin()">Войти</button></div>
 </div>
 
-<!-- ПРИЛОЖЕНИЕ -->
 <div id="app" class="hide">
 <div class="top">
-  <div><h1>План автоматизации производства <span id="sync" class="sync">● подключение…</span></h1><div class="sub">Общий доступ · синхронизация у всех в реальном времени</div></div>
+  <div><h1>План автоматизации <span id="sync" class="sync">● подключение…</span></h1><div class="sub">Общий доступ · синхронизация в реальном времени</div></div>
   <div class="actions">
     <button class="xls" onclick="exportXLSX()">⬇ Excel</button>
     <button onclick="exportJSON()">⬇ JSON</button>
@@ -185,7 +182,7 @@ td.ed:empty:before{content:'—';color:#c2c8d2}
     </div>
     <div class="panel" style="margin-top:16px">
       <h2>⚙ Отделы</h2>
-      <div class="mgadd"><input id="newDept" placeholder="Новый отдел" onkeydown="if(event.key==='Enter')addItem('dept')"><button onclick="addItem('dept')">＋</button></div>
+      <div class="mgadd"><input id="newDept" placeholder="Новый отдел" onkeydown="if(event.key==='Enter')addItem()"><button onclick="addItem()">＋</button></div>
       <div class="mglist" id="mgDepts"></div>
     </div>
   </div>
@@ -198,6 +195,7 @@ td.ed:empty:before{content:'—';color:#c2c8d2}
     </div>
     <div class="chips" id="deptChips"></div>
     <div class="tablewrap"><div id="list"></div></div>
+    <div id="cards" class="cards"></div>
   </div>
 </div>
 
@@ -205,6 +203,25 @@ td.ed:empty:before{content:'—';color:#c2c8d2}
   <div class="modal">
     <div class="modal-head"><div><div id="m_title" class="m-title"></div><div id="m_meta" class="m-meta"></div></div><button class="m-close" onclick="closeTask()">✕</button></div>
     <div class="modal-body">
+      <div class="m-sec">
+        <div class="m-sec-h">Задача</div>
+        <label>Название</label>
+        <input id="m_f_title" onblur="setField(curId,'title',this.value)">
+        <label>Отдел</label>
+        <select id="m_f_dept" onchange="setField(curId,'dept',this.value)"></select>
+        <div class="row2">
+          <div><label>Приоритет</label><select id="m_f_prio" onchange="setPrio(curId,this.value)"><option>Высокий</option><option>Средний</option><option>Низкий</option></select></div>
+          <div><label>Статус</label><select id="m_f_status" onchange="setStatus(curId,this.value)"><option>Не начато</option><option>Запланировано</option><option>В работе</option><option>Внедрено</option></select></div>
+        </div>
+        <div class="row2">
+          <div><label>Срок с</label><input type="date" id="m_f_from" onchange="setField(curId,'termFrom',this.value)"></div>
+          <div><label>по</label><input type="date" id="m_f_to" onchange="setField(curId,'termTo',this.value)"></div>
+        </div>
+        <label>Ответственные</label>
+        <input id="m_f_owners" onblur="setField(curId,'owners',this.value)">
+        <label>Описание</label>
+        <textarea id="m_f_desc" onblur="setField(curId,'desc',this.value)"></textarea>
+      </div>
       <div class="m-sec">
         <div class="m-sec-h">Чек-лист: что нужно сделать <span id="m_progress" class="m-prog"></span></div>
         <div id="m_check"></div>
@@ -214,12 +231,11 @@ td.ed:empty:before{content:'—';color:#c2c8d2}
         <div class="m-sec-h">Фото / скриншоты</div>
         <div id="m_photos" class="photos"></div>
         <label class="photobtn">📷 Добавить фото / скриншот
-          <input type="file" id="m_file" accept="image/*" style="display:none" onchange="addPhoto(event)">
-        </label>
+          <input type="file" id="m_file" accept="image/*" style="display:none" onchange="addPhoto(event)"></label>
       </div>
       <div class="m-sec">
         <div class="m-sec-h">ТЗ / комментарии для исполнителя</div>
-        <textarea id="m_notes" rows="6" placeholder="Подробное описание задачи для айтишника/разработчика…" onblur="setNotes(this.value)"></textarea>
+        <textarea id="m_notes" rows="6" placeholder="Подробное описание для айтишника/разработчика…" onblur="setNotes(this.value)"></textarea>
       </div>
     </div>
   </div>
@@ -227,10 +243,6 @@ td.ed:empty:before{content:'—';color:#c2c8d2}
 </div>
 
 <script>
-/* ====================================================================
-   1) ВСТАВЬТЕ СЮДА КОНФИГ ВАШЕГО FIREBASE (Project settings → Your apps)
-   2) ЗАДАЙТЕ ОБЩИЙ ПАРОЛЬ ниже в APP_PASSWORD
-   ==================================================================== */
 const firebaseConfig = {
   apiKey: "AIzaSyDnZmarmdfDqj3axIkSIz2WyMTjupl-UP4",
   authDomain: "food-zavod.firebaseapp.com",
@@ -242,12 +254,12 @@ const firebaseConfig = {
   measurementId: "G-V4HBK0KT3B"
 };
 const APP_PASSWORD = "FoodZavod2026";
-/* ==================================================================== */
 
 const DEF_DEPTS=["Производство","Склады и логистика","Финансы","Бухгалтерия","Коммерция / продажи","HR","IT","R&D / технологи","Качество и санитария","Тех.служба (ППР)","Закуп / снабжение"];
 const PRIO=["Высокий","Средний","Низкий"];
 const STAT=["Не начато","Запланировано","В работе","Внедрено"];
 const prioRank={"Высокий":0,"Средний":1,"Низкий":2};
+const prioBorder={"Высокий":"#d64545","Средний":"#e0a800","Низкий":"#2e9e5b"};
 const prioStyle={"Высокий":"color:#b52d2d;background:#fdeaea","Средний":"color:#8a6a00;background:#fff3cd","Низкий":"color:#1e7a44;background:#e6f4ec"};
 const statStyle={"Не начато":"color:#4f5a70;background:#eceff4","Запланировано":"color:#24467d;background:#e3ecfa","В работе":"color:#8a6a00;background:#fff3cd","Внедрено":"color:#1e7a44;background:#e6f4ec"};
 const SEED=[
@@ -262,17 +274,9 @@ let DEPTS=DEF_DEPTS.slice();
 let data=[], filterDept="all", view="prio", curId=null;
 let db,tasksCol,listsDoc;
 
-/* ---------- вход / настройка ---------- */
 function configOK(){return firebaseConfig.apiKey && firebaseConfig.apiKey!=="ВСТАВЬТЕ_СЮДА"}
-function boot(){
-  if(!configOK()){document.getElementById('setup').classList.remove('hide');return;}
-  if(sessionStorage.getItem('auth')==='1'){startApp();}
-  else{document.getElementById('login').classList.remove('hide');}
-}
-function tryLogin(){
-  if(document.getElementById('pw').value===APP_PASSWORD){sessionStorage.setItem('auth','1');document.getElementById('login').classList.add('hide');startApp();}
-  else{document.getElementById('pwErr').textContent='Неверный пароль';}
-}
+function boot(){if(!configOK()){document.getElementById('setup').classList.remove('hide');return;}if(sessionStorage.getItem('auth')==='1'){startApp();}else{document.getElementById('login').classList.remove('hide');}}
+function tryLogin(){if(document.getElementById('pw').value===APP_PASSWORD){sessionStorage.setItem('auth','1');document.getElementById('login').classList.add('hide');startApp();}else{document.getElementById('pwErr').textContent='Неверный пароль';}}
 function logout(){sessionStorage.removeItem('auth');location.reload();}
 
 function startApp(){
@@ -281,33 +285,22 @@ function startApp(){
   db=firebase.firestore();
   tasksCol=db.collection('tasks');
   listsDoc=db.collection('meta').doc('lists');
-  // разовая автозагрузка стартовых задач (только один раз для всей команды)
-  db.collection('meta').doc('seeded').get().then(d=>{
-    if(!d.exists){SEED.forEach(s=>tasksCol.doc(s.id).set(stripId(s)));db.collection('meta').doc('seeded').set({done:true,at:Date.now()});}
-  }).catch(e=>console.warn(e));
-  // список отделов
-  listsDoc.onSnapshot(d=>{
-    if(d.exists && Array.isArray(d.data().depts)) DEPTS=d.data().depts;
-    else listsDoc.set({depts:DEF_DEPTS});
-    fillSelects();renderManage();render();
-  },err=>console.warn(err));
-  // задачи в реальном времени
+  db.collection('meta').doc('seeded').get().then(d=>{if(!d.exists){SEED.forEach(s=>tasksCol.doc(s.id).set(stripId(s)));db.collection('meta').doc('seeded').set({done:true,at:Date.now()});}}).catch(e=>console.warn(e));
+  listsDoc.onSnapshot(d=>{if(d.exists && Array.isArray(d.data().depts)) DEPTS=d.data().depts;else listsDoc.set({depts:DEF_DEPTS});fillSelects();renderManage();render();},err=>console.warn(err));
   tasksCol.onSnapshot(snap=>{
-    document.getElementById('sync').textContent='● синхронизировано';
-    document.getElementById('sync').style.color='#8fe0a8';
-    data=snap.docs.map(d=>({id:d.id,...d.data()}));
-    render();
+    document.getElementById('sync').textContent='● синхронизировано';document.getElementById('sync').style.color='#8fe0a8';
+    data=snap.docs.map(d=>({id:d.id,...d.data()}));render();
     if(curId){const x=data.find(d=>d.id===curId); if(!x){closeTask();} else {
       m_title.textContent=x.title; m_meta.textContent=[x.dept,x.priority,x.status,fmtRange(x),x.owners].filter(Boolean).join(' · ');
-      if(document.activeElement!==m_notes) m_notes.value=x.notes||'';
-      if(!(document.activeElement&&document.activeElement.classList.contains('ctext'))) renderChecklist();
+      const ae=document.activeElement;
+      if(ae!==m_notes) m_notes.value=x.notes||'';
+      if(!(ae&&ae.classList.contains('ctext'))) renderChecklist();
       renderPhotos();
     }}
   },err=>{document.getElementById('sync').textContent='● ошибка связи';});
   fillSelects();renderManage();
 }
 
-/* ---------- helpers ---------- */
 function esc(s){return (s||'').toString().replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function stripId(o){const{id,...r}=o;return r}
 function byPriority(a,b){const p=prioRank[a.priority]-prioRank[b.priority];if(p)return p;const ta=a.termTo||'9999',tb=b.termTo||'9999';return ta<tb?-1:ta>tb?1:(a.title||'').localeCompare(b.title||'')}
@@ -326,36 +319,38 @@ function saveIdea(){
   const t=f_title.value.trim();if(!t){alert('Введите название задачи');return}
   const fields={title:t,desc:f_desc.value.trim(),dept:f_dept.value,priority:f_prio.value,termFrom:f_from.value,termTo:f_to.value,owners:f_owners.value.trim(),status:f_status.value};
   if(editId.value){tasksCol.doc(editId.value).update(fields);}
-  else{const id=Date.now().toString();tasksCol.doc(id).set({...fields,checklist:[],notes:""});}
+  else{const id=Date.now().toString();tasksCol.doc(id).set({...fields,checklist:[],notes:"",photos:[]});}
   resetForm();
 }
-function editIdea(id){const x=data.find(d=>d.id===id);if(!x)return;editId.value=x.id;f_title.value=x.title;f_desc.value=x.desc;f_dept.value=x.dept;f_prio.value=x.priority;f_from.value=x.termFrom||'';f_to.value=x.termTo||'';f_owners.value=x.owners||'';f_status.value=x.status;formTitle.textContent='✏ Редактировать задачу';cancelBtn.style.display='block';window.scrollTo({top:0,behavior:'smooth'})}
 function resetForm(){editId.value='';f_title.value='';f_desc.value='';f_prio.value='Средний';f_from.value='';f_to.value='';f_owners.value='';f_status.value='Не начато';formTitle.textContent='➕ Добавить задачу';cancelBtn.style.display='none'}
 function delIdea(id){if(confirm('Удалить задачу у всех?'))tasksCol.doc(id).delete();}
-function setField(id,f,v){const nv=(''+v).replace(/ /g,' ').trim();tasksCol.doc(id).update({[f]:nv});}
-function setPrio(id,v){tasksCol.doc(id).update({priority:v});}
-function setStatus(id,v){tasksCol.doc(id).update({status:v});}
+function setField(id,f,v){if(!id)return;const nv=(''+v).replace(/ /g,' ').trim();tasksCol.doc(id).update({[f]:nv});}
+function setPrio(id,v){if(id)tasksCol.doc(id).update({priority:v});}
+function setStatus(id,v){if(id)tasksCol.doc(id).update({status:v});}
 function seedExamples(){if(!confirm('Добавить примерные задачи?'))return;SEED.forEach(s=>tasksCol.doc(s.id).set(stripId(s)));}
 
-/* ---------- детали / чек-лист ---------- */
-function openTask(id){const x=data.find(d=>d.id===id);if(!x)return;curId=id;m_title.textContent=x.title;m_meta.textContent=[x.dept,x.priority,x.status,fmtRange(x),x.owners].filter(Boolean).join(' · ');m_notes.value=x.notes||'';renderChecklist();renderPhotos();modal.classList.add('on');}
+function openTask(id){const x=data.find(d=>d.id===id);if(!x)return;curId=id;
+  m_title.textContent=x.title;m_meta.textContent=[x.dept,x.priority,x.status,fmtRange(x),x.owners].filter(Boolean).join(' · ');
+  m_f_title.value=x.title||'';m_f_dept.innerHTML=deptOptions(x.dept);m_f_prio.value=x.priority||'Средний';m_f_status.value=x.status||'Не начато';
+  m_f_from.value=x.termFrom||'';m_f_to.value=x.termTo||'';m_f_owners.value=x.owners||'';m_f_desc.value=x.desc||'';
+  m_notes.value=x.notes||'';renderChecklist();renderPhotos();modal.classList.add('on');
+}
 function closeTask(){modal.classList.remove('on');curId=null;}
-function renderChecklist(){const x=data.find(d=>d.id===curId);if(!x)return;const cl=x.checklist||[];const done=cl.filter(i=>i.done).length;m_progress.textContent=cl.length?`(${done}/${cl.length} выполнено)`:'';m_check.innerHTML=cl.map((it,i)=>`<div class="ci ${it.done?'done':''}"><input type="checkbox" ${it.done?'checked':''} onchange="toggleCheck(${i})"><input class="ctext" value="${esc(it.text)}" onblur="setCheckText(${i},this.value)"><button class="del" onclick="delCheck(${i})">✕</button></div>`).join('')||'<div style="color:var(--mut);font-size:13px">Пунктов пока нет — добавьте первый ниже.</div>';}
+function renderChecklist(){const x=data.find(d=>d.id===curId);if(!x)return;const cl=x.checklist||[];const done=cl.filter(i=>i.done).length;m_progress.textContent=cl.length?`(${done}/${cl.length} выполнено)`:'';m_check.innerHTML=cl.map((it,i)=>`<div class="ci ${it.done?'done':''}"><input type="checkbox" ${it.done?'checked':''} onchange="toggleCheck(${i})"><div class="ctext" contenteditable="true" onblur="setCheckText(${i},this.innerText)">${esc(it.text)}</div><button class="del" onclick="delCheck(${i})">✕</button></div>`).join('')||'<div style="color:var(--mut);font-size:13px">Пунктов пока нет — добавьте первый ниже.</div>';}
 function saveChecklist(cl){tasksCol.doc(curId).update({checklist:cl});}
 function addCheck(){const x=data.find(d=>d.id===curId);const v=m_newitem.value.trim();if(!v)return;const cl=(x.checklist||[]).slice();cl.push({text:v,done:false});m_newitem.value='';saveChecklist(cl);}
 function toggleCheck(i){const x=data.find(d=>d.id===curId);const cl=(x.checklist||[]).slice();cl[i].done=!cl[i].done;saveChecklist(cl);}
-function setCheckText(i,v){const x=data.find(d=>d.id===curId);const cl=(x.checklist||[]).slice();cl[i].text=v;saveChecklist(cl);}
+function setCheckText(i,v){const x=data.find(d=>d.id===curId);const cl=(x.checklist||[]).slice();cl[i].text=(''+v).trim();saveChecklist(cl);}
 function delCheck(i){const x=data.find(d=>d.id===curId);const cl=(x.checklist||[]).slice();cl.splice(i,1);saveChecklist(cl);}
-function setNotes(v){tasksCol.doc(curId).update({notes:v});}
+function setNotes(v){if(curId)tasksCol.doc(curId).update({notes:v});}
 function renderPhotos(){const x=data.find(d=>d.id===curId);if(!x)return;const ph=x.photos||[];m_photos.innerHTML=ph.map((src,i)=>`<div class="ph"><img src="${src}" onclick="viewPhoto(${i})"><button class="pdel" onclick="delPhoto(${i})">✕</button></div>`).join('')||'<div style="color:var(--mut);font-size:12px">Фото пока нет</div>';}
 function viewPhoto(i){const x=data.find(d=>d.id===curId);const w=window.open();if(w)w.document.write('<img src="'+(x.photos[i])+'" style="max-width:100%">');}
 function compressImg(file,max,q){return new Promise(res=>{const rd=new FileReader();rd.onload=()=>{const img=new Image();img.onload=()=>{let w=img.width,h=img.height;if(w>h&&w>max){h=Math.round(h*max/w);w=max}else if(h>max){w=Math.round(w*max/h);h=max}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);res(c.toDataURL('image/jpeg',q))};img.src=rd.result};rd.readAsDataURL(file)})}
-async function addPhoto(e){const f=e.target.files[0];if(!f)return;const url=await compressImg(f,1000,0.6);const x=data.find(d=>d.id===curId);const ph=(x.photos||[]).slice();ph.push(url);const total=ph.reduce((s,p)=>s+p.length,0);if(total>950000){alert('Слишком много/большие фото для этой задачи. Удалите лишние или уменьшите количество.');e.target.value='';return;}tasksCol.doc(curId).update({photos:ph});e.target.value='';}
+async function addPhoto(e){const f=e.target.files[0];if(!f)return;const url=await compressImg(f,1000,0.6);const x=data.find(d=>d.id===curId);const ph=(x.photos||[]).slice();ph.push(url);const total=ph.reduce((s,p)=>s+p.length,0);if(total>950000){alert('Слишком много/большие фото. Удалите лишние.');e.target.value='';return;}tasksCol.doc(curId).update({photos:ph});e.target.value='';}
 function delPhoto(i){const x=data.find(d=>d.id===curId);const ph=(x.photos||[]).slice();ph.splice(i,1);tasksCol.doc(curId).update({photos:ph});}
 
-/* ---------- экспорт ---------- */
 function exportJSON(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='plan_avtomatizacii.json';a.click()}
-function importJSON(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const arr=JSON.parse(r.result);if(!Array.isArray(arr)){alert('Файл не подходит');return}if(!confirm('Загрузить '+arr.length+' задач в общую базу? Существующие с теми же ID будут перезаписаны.'))return;arr.forEach(t=>{const id=(t.id!=null&&t.id!=='')?String(t.id):(Date.now().toString()+Math.floor(Math.random()*1000));tasksCol.doc(id).set({title:t.title||'',desc:t.desc||'',dept:t.dept||'',priority:t.priority||'Средний',termFrom:t.termFrom||'',termTo:t.termTo||'',owners:t.owners||'',status:t.status||'Не начато',checklist:t.checklist||[],notes:t.notes||'',photos:t.photos||[]});});alert('Импортировано: '+arr.length);}catch(err){alert('Файл не читается')}};r.readAsText(f);e.target.value='';}
+function importJSON(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const arr=JSON.parse(r.result);if(!Array.isArray(arr)){alert('Файл не подходит');return}if(!confirm('Загрузить '+arr.length+' задач в общую базу?'))return;arr.forEach(t=>{const id=(t.id!=null&&t.id!=='')?String(t.id):(Date.now().toString()+Math.floor(Math.random()*1000));tasksCol.doc(id).set({title:t.title||'',desc:t.desc||'',dept:t.dept||'',priority:t.priority||'Средний',termFrom:t.termFrom||'',termTo:t.termTo||'',owners:t.owners||'',status:t.status||'Не начато',checklist:t.checklist||[],notes:t.notes||'',photos:t.photos||[]});});alert('Импортировано: '+arr.length);}catch(err){alert('Файл не читается')}};r.readAsText(f);e.target.value='';}
 function exportXLSX(){
   const sorted=data.slice().sort(byPriority);
   const rows=sorted.map(x=>{const cl=x.checklist||[];const done=cl.filter(i=>i.done).length;return {'Отдел':x.dept,'Задача по автоматизации':x.title,'Описание':x.desc,'Приоритет':x.priority,'Статус':x.status,'Сроки':fmtRange(x),'Ответственные':x.owners,'Чек-лист (вып./всего)':cl.length?done+'/'+cl.length:'','Пункты чек-листа':cl.map(i=>(i.done?'[x] ':'[ ] ')+i.text).join('\n'),'ТЗ / комментарии':x.notes||''}});
@@ -364,7 +359,6 @@ function exportXLSX(){
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'План автоматизации');XLSX.writeFile(wb,'План_автоматизации.xlsx');
 }
 
-/* ---------- рендер таблицы ---------- */
 function chips(){let h=`<span class="chip ${filterDept==='all'?'on':''}" onclick="filterDept='all';render()">Все отделы</span>`;DEPTS.forEach(d=>{const n=data.filter(x=>x.dept===d).length;if(n)h+=`<span class="chip ${filterDept===d?'on':''}" onclick="filterDept='${d.replace(/'/g,"\\'")}';render()">${esc(d)} (${n})</span>`});deptChips.innerHTML=h;}
 function statsBar(){const tot=data.length,done=data.filter(d=>d.status==='Внедрено').length,work=data.filter(d=>d.status==='В работе').length,hi=data.filter(d=>d.priority==='Высокий').length;stats.innerHTML=`<div class="stat"><div class="n">${tot}</div><div class="l">всего задач</div></div><div class="stat"><div class="n" style="color:var(--hi)">${hi}</div><div class="l">высокий приоритет</div></div><div class="stat"><div class="n" style="color:var(--md)">${work}</div><div class="l">в работе</div></div><div class="stat"><div class="n" style="color:var(--lo)">${done}</div><div class="l">внедрено</div></div>`;}
 const NCOL=10;
@@ -372,29 +366,48 @@ function checkCell(x,cl,done){if(!cl.length)return `<button class="chkbtn empty"
 function rowHTML(x,rank){
   const cl=x.checklist||[];const done=cl.filter(i=>i.done).length;
   return `<tr>
-    <td class="c-rank" data-label="#">${rank??''}</td>
-    <td class="c-dept" data-label="Отдел"><select onchange="setField('${x.id}','dept',this.value)">${deptOptions(x.dept)}</select></td>
-    <td class="c-task ed" data-label="Задача" contenteditable="true" onblur="setField('${x.id}','title',this.innerText)">${esc(x.title)}</td>
-    <td class="c-desc ed" data-label="Описание" contenteditable="true" onblur="setField('${x.id}','desc',this.innerText)">${esc(x.desc)}</td>
-    <td data-label="Приоритет"><select class="tagsel" onchange="setPrio('${x.id}',this.value)" style="${prioStyle[x.priority]||''}">${PRIO.map(o=>`<option ${o===x.priority?'selected':''}>${o}</option>`).join('')}</select></td>
-    <td data-label="Статус"><select class="tagsel" onchange="setStatus('${x.id}',this.value)" style="${statStyle[x.status]||''}">${STAT.map(o=>`<option ${o===x.status?'selected':''}>${o}</option>`).join('')}</select></td>
-    <td class="c-term" data-label="Сроки"><input type="date" value="${x.termFrom||''}" onchange="setField('${x.id}','termFrom',this.value)"><input type="date" value="${x.termTo||''}" onchange="setField('${x.id}','termTo',this.value)"></td>
-    <td class="ed" data-label="Ответственные" contenteditable="true" onblur="setField('${x.id}','owners',this.innerText)">${esc(x.owners)}</td>
-    <td class="c-check" data-label="Чек-лист">${checkCell(x,cl,done)}</td>
-    <td class="act" data-label="" style="white-space:nowrap"><button title="Открыть" onclick="openTask('${x.id}')">▤</button><button title="Удалить" onclick="delIdea('${x.id}')">✕</button></td>
+    <td class="c-rank">${rank??''}</td>
+    <td class="c-dept"><select onchange="setField('${x.id}','dept',this.value)">${deptOptions(x.dept)}</select></td>
+    <td class="c-task ed" contenteditable="true" onblur="setField('${x.id}','title',this.innerText)">${esc(x.title)}</td>
+    <td class="c-desc ed" contenteditable="true" onblur="setField('${x.id}','desc',this.innerText)">${esc(x.desc)}</td>
+    <td><select class="tagsel" onchange="setPrio('${x.id}',this.value)" style="${prioStyle[x.priority]||''}">${PRIO.map(o=>`<option ${o===x.priority?'selected':''}>${o}</option>`).join('')}</select></td>
+    <td><select class="tagsel" onchange="setStatus('${x.id}',this.value)" style="${statStyle[x.status]||''}">${STAT.map(o=>`<option ${o===x.status?'selected':''}>${o}</option>`).join('')}</select></td>
+    <td class="c-term"><input type="date" value="${x.termFrom||''}" onchange="setField('${x.id}','termFrom',this.value)"><input type="date" value="${x.termTo||''}" onchange="setField('${x.id}','termTo',this.value)"></td>
+    <td class="ed" contenteditable="true" onblur="setField('${x.id}','owners',this.innerText)">${esc(x.owners)}</td>
+    <td class="c-check">${checkCell(x,cl,done)}</td>
+    <td class="act" style="white-space:nowrap"><button title="Открыть" onclick="openTask('${x.id}')">▤</button><button title="Удалить" onclick="delIdea('${x.id}')">✕</button></td>
   </tr>`;
 }
 function tableOpen(){return `<table class="grid"><thead><tr><th class="c-rank">#</th><th>Отдел</th><th>Задача по автоматизации</th><th>Описание</th><th>Приоритет</th><th>Статус</th><th>Сроки</th><th>Ответственные</th><th>Чек-лист</th><th></th></tr></thead><tbody>`;}
+function mcard(x){
+  const cl=x.checklist||[];const done=cl.filter(i=>i.done).length;const pct=cl.length?Math.round(done/cl.length*100):0;
+  return `<div class="mcard" style="border-left-color:${prioBorder[x.priority]||'var(--md)'}" onclick="openTask('${x.id}')">
+    <div class="mc-title">${esc(x.title)}</div>
+    <div class="mc-pills"><span class="pill" style="${prioStyle[x.priority]||''}">${x.priority}</span><span class="pill" style="${statStyle[x.status]||''}">${x.status}</span></div>
+    <div class="mc-row">🏢 <b>${esc(x.dept)}</b></div>
+    ${x.owners?`<div class="mc-row">👤 ${esc(x.owners)}</div>`:''}
+    ${fmtRange(x)?`<div class="mc-row">📅 ${fmtRange(x)}</div>`:''}
+    ${x.desc?`<div class="mc-row">📝 <span>${esc(x.desc)}</span></div>`:''}
+    ${cl.length?`<div class="mc-chk"><span class="bar"><span style="width:${pct}%;background:${pct===100?'var(--lo)':'var(--blue)'}"></span></span>${done}/${cl.length}</div>`:''}
+    <div class="mc-open">Открыть детали ›</div>
+  </div>`;
+}
 function render(){
   if(!document.getElementById('list'))return;
   chips();statsBar();
   let rows=data.slice();
   if(filterDept!=='all')rows=rows.filter(x=>x.dept===filterDept);
-  if(!rows.length){list.innerHTML='<div class="empty">Пока нет задач. Добавьте первую слева или нажмите «＋ Примеры».</div>';return}
-  let h=tableOpen();
-  if(view==='prio'){rows.sort(byPriority);rows.forEach((x,i)=>h+=rowHTML(x,i+1));}
-  else{DEPTS.forEach(g=>{const gr=rows.filter(x=>x.dept===g).sort(byPriority);if(gr.length){h+=`<tr class="grp"><td colspan="${NCOL}">${esc(g)} — ${gr.length}</td></tr>`;gr.forEach(x=>h+=rowHTML(x,null))}});}
-  h+='</tbody></table>';list.innerHTML=h;
+  if(!rows.length){list.innerHTML='<div class="empty">Пока нет задач. Добавьте первую слева или нажмите «＋ Примеры».</div>';}
+  else{let h=tableOpen();
+    if(view==='prio'){rows.sort(byPriority);rows.forEach((x,i)=>h+=rowHTML(x,i+1));}
+    else{DEPTS.forEach(g=>{const gr=rows.filter(x=>x.dept===g).sort(byPriority);if(gr.length){h+=`<tr class="grp"><td colspan="${NCOL}">${esc(g)} — ${gr.length}</td></tr>`;gr.forEach(x=>h+=rowHTML(x,null))}});}
+    h+='</tbody></table>';list.innerHTML=h;}
+  const box=document.getElementById('cards');
+  if(!rows.length){box.innerHTML='<div class="empty">Пока нет задач.</div>';return;}
+  let c='';
+  if(view==='prio'){const r2=rows.slice().sort(byPriority);r2.forEach(x=>c+=mcard(x));}
+  else{DEPTS.forEach(g=>{const gr=rows.filter(x=>x.dept===g).sort(byPriority);if(gr.length){c+=`<div class="mc-cardgrp">${esc(g)} — ${gr.length}</div>`;gr.forEach(x=>c+=mcard(x));}});}
+  box.innerHTML=c;
 }
 
 boot();
